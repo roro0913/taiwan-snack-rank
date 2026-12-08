@@ -128,7 +128,8 @@
   .badge.limit{background:#f1eefc;color:#5b46a8}
 
   .rating{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
-  .stars{color:#e8a300;letter-spacing:-.5px;font-size:13px}
+  .stars{position:relative;display:inline-block;font-size:13px;letter-spacing:-.5px;color:#e6dccd;line-height:1}
+  .stars .fill{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#e8a300}
   .rating b{color:var(--ink);font-size:13px}
 
   .taste{margin:0;font-size:13.5px;line-height:1.55;color:#3a3330}
@@ -689,8 +690,8 @@ Object.keys(CHANNELS).forEach(ch => {
 const rankOf = it => rankMap[it.zh + "|" + it.ch] || 99;
 
 const starStr = r => {
-  const full = Math.round(r);
-  return "★".repeat(full) + "☆".repeat(Math.max(0, 5 - full));
+  const pct = Math.max(0, Math.min(100, r / 5 * 100)).toFixed(0);
+  return '<span class="base">★★★★★</span><span class="fill" style="width:' + pct + '%" aria-hidden="true">★★★★★</span>';
 };
 
 /* ───────── controls ───────── */
