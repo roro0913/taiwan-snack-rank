@@ -180,9 +180,9 @@
     position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--bg);
     border-radius:20px 20px 0 0;max-height:86vh;display:flex;flex-direction:column;
     transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
-    box-shadow:0 -12px 40px rgba(24,20,18,.2)
+    box-shadow:0 -12px 40px rgba(24,20,18,.2);visibility:hidden
   }
-  .drawer.open{transform:translateY(0)}
+  .drawer.open{transform:translateY(0);visibility:visible}
   @media(min-width:720px){ .drawer{left:auto;right:24px;width:440px;border-radius:20px;bottom:24px;max-height:78vh} }
   .drawer-head{padding:16px 16px 10px;border-bottom:1px solid var(--line)}
   .drawer-head .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -568,7 +568,7 @@ const ITEMS = [
     taste:"타로 페이스트에 짠 계란노른자와 돼지고기 육포를 넣어 튀긴 것. 바삭한 껍질, 촉촉한 타로, 짠맛의 조화.",
     good:"미슐랭 빕구르망 5년 연속. 닝샤 야시장에서 한 줄은 서야 하는 집.",
     caution:"최소 2개부터 주문, 현금만. 4개 이상 사면 개당 30元으로 할인. 늦으면 매진.",
-    map:"劉芋仔 寧夏夜市", tags:["hot"], src:"닝샤 091번摊位 · 2026-09 확인" },
+    map:"劉芋仔 寧夏夜市", tags:["hot"], src:"닝샤 091번 攤位 · 2026-09 확인" },
 
   { ch:"night", ko:"위안환볜 오아젠", zh:"圓環邊蚵仔煎", nt:95, rating:4.3, badge:"must",
     taste:"굴과 달걀, 채소를 고구마 전분 반죽에 부쳐 달콤짭짤한 소스를 얹은 대만식 부침개. 쫀득한 식감.",
@@ -580,7 +580,7 @@ const ITEMS = [
     taste:"부드럽게 데친 돼지 간에 깔끔한 국물. 간 특유의 비린맛 없이 쫀득한 식감만 남겨요.",
     good:"닝샤 8·10번摊位의 노포. 술 마신 다음 날 국물이 절실할 때.",
     caution:"가격 미확인(현장 표시). 간을 싫어하면 대체 불가한 메뉴.",
-    map:"豬肝榮仔 寧夏夜市", src:"타이베이 시장처 소개 · 가격 미확인" },
+    map:"豬肝榮仔 寧夏夜市", src:"타이베이 시장처 · 닝샤 8·10번 攤位 · 가격 미확인" },
 
   { ch:"night", ko:"푸저우 스쭈 후추빵", zh:"福州世祖胡椒餅", nt:65, rating:4.6, badge:"must",
     taste:"숯불 항아리 벽에 붙여 구운 후추빵. 얇고 바삭한 껍질 안에 후추 향 가득한 돼지고기와 파, 육즙이 터져요.",
@@ -689,8 +689,8 @@ Object.keys(CHANNELS).forEach(ch => {
 const rankOf = it => rankMap[it.zh + "|" + it.ch] || 99;
 
 const starStr = r => {
-  const full = Math.floor(r), half = r - full >= .5;
-  return "★".repeat(full) + (half ? "☆" : "") + "·".repeat(Math.max(0, 5 - full - (half ? 1 : 0)));
+  const full = Math.round(r);
+  return "★".repeat(full) + "☆".repeat(Math.max(0, 5 - full));
 };
 
 /* ───────── controls ───────── */
@@ -756,7 +756,7 @@ function card(it) {
     ? '<span class="badge hot">🔥 품절·대기주의</span>'
     : '<span class="badge limit">📍 매장 한정</span>').join("");
   const priceHtml = it.nt == null
-    ? '<div class="price"><span class="nt">가격 미확인</span><span class="kr">현장 표시가 확인</span></div>'
+    ? '<div class="price"><span class="nt">가격 미확인</span><span class="kr">현장에서 확인</span></div>'
     : '<div class="price"><span class="nt">NT$' + it.nt + "</span><span class=\"kr\">" + krwText(it.nt) + "</span></div>";
   const mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.map);
   return `
