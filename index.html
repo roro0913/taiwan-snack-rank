@@ -148,7 +148,8 @@
   .pc.good b{color:#0b5c53}
   .pc.bad b{color:#b83c28}
 
-  .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:2px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:2px}
+  .actions .btn{justify-content:center}
   .btn{
     border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 9px;font-size:11.5px;
     font-weight:700;cursor:pointer;font-family:inherit;color:#4a423e;display:inline-flex;align-items:center;gap:4px;
